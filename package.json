@@ -7,7 +7,7 @@
     "predev": "node scripts/optimize-note-covers.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/optimize-note-covers.mjs",
-    "build": "next build",
+    "build": "next build --webpack",
     "postbuild": "node scripts/prune-exported-note-cover-pngs.mjs",
     "start": "next start",
     "lint": "eslint",

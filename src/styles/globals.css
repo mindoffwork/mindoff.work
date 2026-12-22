@@ -141,8 +141,8 @@
   --color-loading-skeleton-strong: var(--color-loading-skeleton-strong);
   --color-loading-skeleton-muted: var(--color-loading-skeleton-muted);
 
-  --font-heading: var(--font-poppins);
-  --font-body: var(--font-poltawski-nowy);
+  --font-heading: "Poppins", Arial, sans-serif;
+  --font-body: "Poltawski Nowy", Georgia, serif;
 
   --text-size-xs: var(--font-size-xs);
   --text-size-xs--line-height: var(--line-height-tight);

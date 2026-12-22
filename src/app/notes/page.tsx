@@ -6,7 +6,7 @@ import { createPageMetadata, siteTitle } from "@/lib/metadata";
 export function generateMetadata(): Metadata {
   return createPageMetadata({
     title: `Notes | ${siteTitle}`,
-    description: "Essays and snapshots from mindoff.work.",
+    description: "Personal experiences, practical lessons, and stories about building from Joe at MindOff.",
     path: "/notes",
   });
 }
@@ -21,8 +21,7 @@ export default function NotesPage() {
           Notes
         </h1>
         <p className="max-w-reading font-heading text-size-base font-light text-ink sm:text-size-lg lg:flex-1">
-          Knowledge and wisdom on craft, attention, and creative process.
-          Written for those who find meaning in focus and purpose.
+          Experiences, lessons, and ideas from the things I build and learn.
         </p>
       </header>
       <section

@@ -6,7 +6,7 @@ import { createPageMetadata, siteTitle } from "@/lib/metadata";
 export function generateMetadata(): Metadata {
   return createPageMetadata({
     title: `Projects | ${siteTitle}`,
-    description: "Software and hardware projects from mindoff.work.",
+    description: "Open-source projects and experiments from Joe at MindOff.",
     path: "/projects",
   });
 }
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
           Projects
         </h1>
         <p className="max-w-reading font-heading text-size-base font-light text-ink sm:text-size-lg lg:flex-1">
-          Software, hardware, experiments, and the decisions that shaped them.
+          Open-source tools and experiments I build, share, and learn from.
         </p>
       </header>
       <section aria-label="Projects" className="mx-auto flex w-full max-w-5xl flex-col gap-6 sm:gap-8">

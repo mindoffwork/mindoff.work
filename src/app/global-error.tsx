@@ -1,21 +1,8 @@
 "use client";
 
-import { Poltawski_Nowy, Poppins } from "next/font/google";
 import { ErrorState } from "@/components/ui/error-state";
 import { siteTitle } from "@/lib/metadata";
 import "../styles/globals.css";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-});
-
-const poltawskiNowy = Poltawski_Nowy({
-  subsets: ["latin"],
-  variable: "--font-poltawski-nowy",
-  weight: "variable",
-});
 
 export default function GlobalError({
   unstable_retry,
@@ -23,7 +10,7 @@ export default function GlobalError({
   unstable_retry: () => void;
 }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${poltawskiNowy.variable}`}>
+    <html lang="en">
       <body className="flex min-h-screen flex-col bg-canvas font-body text-ink antialiased">
         <main className="flex flex-1 items-center">
           <ErrorState

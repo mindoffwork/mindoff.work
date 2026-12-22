@@ -29,7 +29,7 @@ export async function generateMetadata({
       description: `Posts tagged ${decodedTag} on mindoff.work.`,
       path: `/tags/${encodeURIComponent(decodedTag)}`,
     }),
-    robots: { index: false, follow: false },
+    robots: { index: false, follow: true },
   };
 }
 

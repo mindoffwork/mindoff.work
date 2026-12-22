@@ -7,14 +7,14 @@ import { SiteLink } from "@/components/ui/site-link";
 import {
   createPageMetadata,
   siteDescription,
-  siteTitle,
+  homeTitle,
 } from "@/lib/metadata";
 import { getAllProjects, getAllNotes } from "@/lib/content";
 import type { ProjectPost, NotePost } from "@/lib/types";
 
 export function generateMetadata(): Metadata {
   return createPageMetadata({
-    title: siteTitle,
+    title: homeTitle,
     description: siteDescription,
     path: "/",
   });
@@ -243,7 +243,7 @@ export default function Home() {
       <header className="relative border-b-normal border-rule px-8 pt-20 pb-32 sm:px-6 lg:py-44">
         <div className="mx-auto grid w-full max-w-media gap-x-3 gap-y-1 md:grid-cols-[0.85fr_1.35fr] md:grid-rows-[auto_auto]">
           <p className="max-w-sm self-end text-balance text-left font-body text-size-2xl leading-snug text-ink md:justify-self-end md:pb-[0.32em] md:text-right">
-            Crafting tools and writings to streamline and lighten up work
+            Ideas, experiences, and open-source projects by Joe
           </p>
           <h1
             className="font-heading text-size-display font-black leading-18 sm:leading-24 tracking-tighter text-ink md:row-span-2 md:col-start-2"
@@ -256,6 +256,10 @@ export default function Home() {
             </span>
           </h1>
         </div>
+        <div className="mx-auto mt-10 flex w-full max-w-media flex-wrap gap-4">
+          <SiteLink className={getActionButtonClassName("secondary")} href="/notes">Read my notes</SiteLink>
+          <SiteLink className={getActionButtonClassName("secondary")} href="/projects">Explore my projects</SiteLink>
+        </div>
       </header>
 
       <section
@@ -263,8 +267,7 @@ export default function Home() {
         className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-8 py-16 sm:px-6 lg:py-24"
       >
         <h2 className="max-w-4xl font-heading text-size-xl font-light tracking-wide leading-relaxed text-ink sm:text-size-2xl">
-          Open-source products to simplify complex work and automate boring
-          workflows.
+          Open-source projects and experiments, built to solve problems and shared for others to use.
         </h2>
         <p
           className="mt-6 font-heading font-medium tracking-wide text-size-base text-muted"
@@ -290,7 +293,7 @@ export default function Home() {
       >
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-8 py-16 sm:px-6 lg:py-24">
           <h2 className="max-w-4xl font-heading text-size-xl font-light tracking-wide leading-relaxed text-ink sm:text-size-2xl">
-            Explore minimalism at research, design, software development, and Hardware builds.
+            Stories, practical lessons, and ideas from what I build and learn.
           </h2>
           <p
             className="mt-6 font-heading font-medium tracking-wide text-size-base text-muted"

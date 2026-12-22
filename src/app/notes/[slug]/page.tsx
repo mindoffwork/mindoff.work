@@ -10,6 +10,7 @@ import { Tag } from "@/components/ui/tag";
 import { getAllNotes, getNote } from "@/lib/content";
 import {
   absoluteUrl,
+  authorId,
   absolutePageUrl,
   createPageMetadata,
   getPostOgImage,
@@ -72,6 +73,12 @@ export default async function NotePostPage({ params }: NotePostPageProps) {
     notFound();
   }
 
+  const relatedNotes = getAllNotes()
+    .filter((note) => note.slug !== post.slug)
+    .map((note) => ({ note, sharedTags: note.tags.filter((tag) => post.tags.includes(tag)).length }))
+    .filter(({ sharedTags }) => sharedTags > 0)
+    .sort((a, b) => b.sharedTags - a.sharedTags)
+    .slice(0, 3);
   const publishedDate = formatPublishedDate(post.date);
   const readingMinutes = getReadingMinutes(post.content);
   const noteUrl = absolutePageUrl(`/notes/${post.slug}`);
@@ -94,7 +101,6 @@ export default async function NotePostPage({ params }: NotePostPageProps) {
     headline: post.title,
     description: post.summary,
     datePublished: post.date,
-    dateModified: post.date,
     url: noteUrl,
     mainEntityOfPage: noteUrl,
     image: noteImage,
@@ -102,7 +108,7 @@ export default async function NotePostPage({ params }: NotePostPageProps) {
     articleSection: post.type,
     timeRequired: `PT${readingMinutes}M`,
     author: {
-      "@id": organizationId,
+      "@id": authorId,
     },
     publisher: {
       "@id": organizationId,
@@ -134,6 +140,8 @@ export default async function NotePostPage({ params }: NotePostPageProps) {
             >
               Notes
             </SiteLink>
+            <span aria-hidden="true">/</span>
+            <SiteLink className="underline decoration-rule underline-offset-4 hover:text-ink" href="/about">Joe</SiteLink>
             <span aria-hidden="true">/</span>
             <time dateTime={post.date}>{publishedDate}</time>
             <span aria-hidden="true">/</span>
@@ -175,6 +183,21 @@ export default async function NotePostPage({ params }: NotePostPageProps) {
             ))}
           </div>
         </footer>
+        {relatedNotes.length > 0 ? (
+          <section aria-labelledby="related-notes" className="mt-12 border-t-normal border-rule pt-8">
+            <h2 id="related-notes" className="font-heading text-size-lg font-bold text-ink">Continue reading</h2>
+            <ul className="mt-4 flex flex-col gap-4">
+              {relatedNotes.map(({ note }) => (
+                <li key={note.slug}>
+                  <SiteLink className="font-heading font-semibold text-ink underline decoration-rule underline-offset-4 hover:text-muted" href={`/notes/${note.slug}`}>
+                    {note.title}
+                  </SiteLink>
+                  <p className="mt-1 text-size-sm text-muted">{note.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </article>
   );

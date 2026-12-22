@@ -49,7 +49,6 @@ function getProjectJsonLd(post: NonNullable<ReturnType<typeof getProject>>) {
     description: post.summary,
     url: projectUrl,
     datePublished: post.date,
-    dateModified: post.date,
     image: projectImage,
     keywords: post.tags.join(", "),
     creator: {

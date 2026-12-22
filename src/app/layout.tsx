@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Poltawski_Nowy, Poppins } from "next/font/google";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { JsonLd } from "@/components/analytics/json-ld";
 import { Footer } from "@/components/layout/footer";
@@ -8,10 +7,11 @@ import { LoadingExperience } from "@/components/ui/loading-experience";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   absoluteUrl,
+  authorId,
   createPageMetadata,
   organizationId,
   siteDescription,
-  siteTitle,
+  homeTitle,
   siteUrl,
   websiteId,
 } from "@/lib/metadata";
@@ -128,18 +128,6 @@ html[data-fresh-load="true"] [data-loading-splash] {
 }
 `;
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-});
-
-const poltawskiNowy = Poltawski_Nowy({
-  subsets: ["latin"],
-  variable: "--font-poltawski-nowy",
-  weight: "variable",
-});
-
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const websiteJsonLd = {
   "@context": "https://schema.org",
@@ -148,7 +136,8 @@ const websiteJsonLd = {
       "@type": "WebSite",
       "@id": websiteId,
       url: siteUrl,
-      name: "mindoff.work",
+      name: "MindOff",
+      alternateName: ["mindoff.work", "Mind Off Work"],
       description: siteDescription,
       inLanguage: "en",
       publisher: {
@@ -156,9 +145,16 @@ const websiteJsonLd = {
       },
     },
     {
+      "@type": "Person",
+      "@id": authorId,
+      name: "Joe",
+      url: absoluteUrl("/about/"),
+    },
+    {
       "@type": "Organization",
       "@id": organizationId,
-      name: "mindoff.work",
+      name: "MindOff",
+      alternateName: ["mindoff.work", "Mind Off Work"],
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
@@ -172,7 +168,7 @@ const websiteJsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   ...createPageMetadata({
-    title: siteTitle,
+    title: homeTitle,
     description: siteDescription,
     path: "/",
   }),
@@ -195,7 +191,6 @@ export default function RootLayout({
     <html
       data-fresh-load="true"
       lang="en"
-      className={`${poppins.variable} ${poltawskiNowy.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -212,7 +207,10 @@ export default function RootLayout({
             }
           `}</style>
         </noscript>
-        {/* Material Symbols is an icon font and is not provided by next/font/google. */}
+        {/* Fonts load in the browser, so builds do not depend on Google Fonts. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link href="https://fonts.googleapis.com/css2?family=Poltawski+Nowy:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+        {/* Material Symbols is an icon font. */}
         {/* eslint-disable-next-line @next/next/google-font-display, @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,600,0,0&amp;display=block"

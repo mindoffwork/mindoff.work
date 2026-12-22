@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 export const siteUrl = "https://mindoff.work";
 export const siteTitle = "MindOff";
+export const homeTitle = "MindOff (Mind Off Work) | Experiences & Open Source";
 export const defaultOgImage = "/images/og-default.png";
+export const authorId = `${siteUrl}#joe`;
 export const organizationId = `${siteUrl}#organization`;
 export const websiteId = `${siteUrl}#website`;
 export const siteDescription =
-  "Open-source tools, research notes, and product experiments for designing quieter, lighter, more useful ways to work.";
+  "MindOff (Mind Off Work) is Joe’s home for personal experiences, practical lessons, and open-source projects.";
 
 type PageMetadataInput = {
   title: string;
